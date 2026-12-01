@@ -1,0 +1,6 @@
+{
+  "name": "VOLUT · Clínica de odontología digital en Bogotá",
+  "description": "Ortodoncia invisible, implantes dentales y diseño de sonrisa con un flujo de trabajo 100 % digital en Bogotá.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
