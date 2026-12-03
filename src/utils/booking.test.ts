@@ -37,7 +37,7 @@ test('validateBookingForm catches missing/invalid fields and accepts valid input
 
   const good = validateBookingForm({
     name: 'Camila Rodríguez',
-    phone: '+57 311 638 2845',
+    phone: '+57 300 000 0123',
     email: 'camila@ejemplo.co',
     notes: 'Prefiero horario de mañana',
   });

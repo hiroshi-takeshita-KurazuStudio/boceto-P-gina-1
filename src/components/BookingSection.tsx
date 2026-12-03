@@ -11,7 +11,7 @@ import {
   MessageCircle,
   Phone,
 } from 'lucide-react';
-import { CONSULTATION_PATHS, SOCIAL_LINKS, WHATSAPP_URL } from '../data/clinicData';
+import { CLINIC_CONTACT, CONSULTATION_PATHS, SOCIAL_LINKS, WHATSAPP_URL } from '../data/clinicData';
 import {
   BOOKING_OPTIONS,
   BookingFormValues,
@@ -454,7 +454,7 @@ export function BookingSection({ preselectedServiceId, onSelectServiceId }: Book
                   </div>
                   <div>
                     <dt className="text-xs text-[#5A5E61]">Sede</dt>
-                    <dd className="mt-0.5 font-semibold text-[#23272A]">Av. Carrera 7 #127-48, Of. 708</dd>
+                    <dd className="mt-0.5 font-semibold text-[#23272A]">{CLINIC_CONTACT.shortAddress}</dd>
                   </div>
                 </dl>
 
@@ -487,7 +487,7 @@ export function BookingSection({ preselectedServiceId, onSelectServiceId }: Book
                 Información directa
               </p>
               <h3 className="mt-2 text-2xl font-semibold text-[#23272A]">
-                Avenida Carrera 7 con 127.
+                {CLINIC_CONTACT.sectorHeadline}
               </h3>
             </div>
 
@@ -498,7 +498,7 @@ export function BookingSection({ preselectedServiceId, onSelectServiceId }: Book
                   Dirección
                 </h4>
                 <p className="mt-1 text-sm text-[#23272A] leading-relaxed">
-                  Avenida Carrera 7 #127‑48 — Edificio Centro Empresarial 128, oficina 708, Bogotá.
+                  {CLINIC_CONTACT.fullAddress}
                 </p>
               </div>
             </div>
@@ -510,8 +510,8 @@ export function BookingSection({ preselectedServiceId, onSelectServiceId }: Book
                   Teléfono y WhatsApp
                 </h4>
                 <p className="mt-1 text-sm text-[#23272A] tabular-nums">
-                  <a href="tel:+573105550194" className="font-semibold hover:text-[#7D6752]">
-                    +57 310 555 0194
+                  <a href={CLINIC_CONTACT.phoneHref} className="font-semibold hover:text-[#7D6752]">
+                    {CLINIC_CONTACT.phoneDisplay}
                   </a>{' '}
                   <span aria-hidden="true">·</span>{' '}
                   <a
@@ -636,16 +636,16 @@ export function BookingSection({ preselectedServiceId, onSelectServiceId }: Book
               </div>
               <div>
                 <h4 className="text-base font-semibold text-[#23272A]">
-                  Edificio Centro Empresarial 128 · Oficina 708
+                  {CLINIC_CONTACT.buildingBadge}
                 </h4>
                 <p className="mt-1 text-sm text-[#5A5E61]">
-                  Avenida Carrera 7 #127‑48, Usaquén, Bogotá · Parqueadero disponible en el edificio.
+                  {CLINIC_CONTACT.locationSummary}
                 </p>
               </div>
             </div>
 
             <a
-              href="https://maps.google.com/?q=Avenida+Carrera+7+%23127-48,+Bogota,+Colombia"
+              href={CLINIC_CONTACT.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#23272A]/15 text-xs font-semibold text-[#23272A] hover:border-[#7D6752] transition-colors whitespace-nowrap shrink-0 w-fit"

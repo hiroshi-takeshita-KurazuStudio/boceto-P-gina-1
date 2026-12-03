@@ -1,43 +1,54 @@
 import { useState } from 'react';
 import { CLINIC_IMAGES, CLINIC_SPACES, ClinicSpace } from '../data/clinicData';
 
-function SpaceIllustration({ kind }: { kind: ClinicSpace['kind'] }) {
+function SpaceFallback({ kind }: { kind: ClinicSpace['kind'] }) {
   return (
-    <div className="aspect-[4/3] w-full rounded-xl bg-gradient-to-br from-[#FBF9F6] to-[#E9E1D6] border border-[#23272A]/10 flex items-center justify-center p-6 overflow-hidden">
+    <div className="w-full h-full bg-gradient-to-br from-[#FBF9F6] to-[#E9E1D6] flex items-center justify-center p-6">
       {kind === 'reception' && (
         <svg viewBox="0 0 240 160" className="w-full h-full text-[#7D6752]" fill="none" aria-hidden="true">
           <rect x="24" y="20" width="192" height="120" rx="6" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.2" />
           <path d="M52 110h136v18H52z" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="1.5" />
           <path d="M72 44h96" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M90 44l14 14 16-14 16 14 14-14" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="102" y="88" width="36" height="22" rx="2" stroke="currentColor" strokeWidth="1.3" />
         </svg>
       )}
       {kind === 'lounge' && (
         <svg viewBox="0 0 240 160" className="w-full h-full text-[#7D6752]" fill="none" aria-hidden="true">
           <rect x="28" y="24" width="184" height="112" rx="6" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.2" />
           <path d="M54 96c0-10 8-18 18-18h96c10 0 18 8 18 18v20H54V96z" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M68 116v10M172 116v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <rect x="64" y="42" width="48" height="22" rx="2" stroke="currentColor" strokeWidth="1.3" />
-          <rect x="128" y="42" width="48" height="22" rx="2" stroke="currentColor" strokeWidth="1.3" />
         </svg>
       )}
       {kind === 'operatory' && (
         <svg viewBox="0 0 240 160" className="w-full h-full text-[#7D6752]" fill="none" aria-hidden="true">
           <path d="M40 28h160v96H40z" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.2" />
-          <path d="M94 28v96M146 28v96" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.2" />
           <path d="M74 114c22-14 44-16 74-8l22 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          <rect x="148" y="52" width="42" height="30" rx="4" fill="currentColor" fillOpacity="0.1" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M158 67c7-6 15-6 22 0" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
       )}
       {kind === 'xray' && (
         <svg viewBox="0 0 240 160" className="w-full h-full text-[#7D6752]" fill="none" aria-hidden="true">
           <circle cx="120" cy="76" r="46" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.2" strokeDasharray="4 4" />
-          <path d="M96 34h48v84H96z" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.2" />
           <path d="M88 56h64v44c0 12-14 22-32 22s-32-10-32-22V56z" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M120 26v30M104 82h32" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
+      )}
+    </div>
+  );
+}
+
+function SpacePhoto({ space }: { space: ClinicSpace }) {
+  const [imgErr, setImgErr] = useState(false);
+
+  return (
+    <div className="aspect-[4/3] w-full rounded-xl bg-[#E9E1D6] border border-[#23272A]/10 overflow-hidden relative">
+      {!imgErr ? (
+        <img
+          src={space.image}
+          alt={space.imageAlt}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setImgErr(true)}
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        />
+      ) : (
+        <SpaceFallback kind={space.kind} />
       )}
     </div>
   );
@@ -71,21 +82,23 @@ export function ClinicSpacesSection() {
             {CLINIC_SPACES.map((space) => (
               <li
                 key={space.id}
-                className="bg-[#FBF9F6] rounded-2xl border border-[#23272A]/10 p-5 flex flex-col"
+                className="group bg-[#FBF9F6] rounded-2xl border border-[#23272A]/10 p-4 flex flex-col transition-shadow duration-300 hover:shadow-md"
               >
-                <SpaceIllustration kind={space.kind} />
-                <p
-                  aria-hidden="true"
-                  className="mt-5 text-xs font-semibold tracking-[0.16em] text-[#7D6752] tabular-nums"
-                >
-                  {space.number}
-                </p>
-                <h3 className="mt-1 text-lg font-semibold text-[#23272A]">
-                  {space.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#5A5E61]">
-                  {space.description}
-                </p>
+                <SpacePhoto space={space} />
+                <div className="px-1 pt-5 pb-1">
+                  <p
+                    aria-hidden="true"
+                    className="text-xs font-semibold tracking-[0.16em] text-[#7D6752] tabular-nums"
+                  >
+                    {space.number}
+                  </p>
+                  <h3 className="mt-1 text-lg font-semibold text-[#23272A]">
+                    {space.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#5A5E61]">
+                    {space.description}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>

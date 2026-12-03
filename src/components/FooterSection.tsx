@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MessageCircle, Phone, Calendar, X } from 'lucide-react';
-import { CLINIC_IMAGES, SOCIAL_LINKS, WHATSAPP_URL } from '../data/clinicData';
+import { CLINIC_CONTACT, CLINIC_IMAGES, SOCIAL_LINKS, WHATSAPP_URL } from '../data/clinicData';
 
 interface FooterSectionProps {
   onNavigateSection: (sectionId: string) => void;
@@ -19,7 +19,7 @@ export function FooterSection({
     <>
       {/* Closing architectural banner */}
       <section
-        aria-label="Ubicación en Carrera 7 con 127"
+        aria-label={`Ubicación en ${CLINIC_CONTACT.sectorShort}`}
         className="relative bg-[#2B3033] text-[#FBF9F6] min-h-[420px] flex items-center overflow-hidden"
       >
         {!closingImgErr ? (
@@ -41,8 +41,8 @@ export function FooterSection({
         <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 lg:px-10 py-16 lg:py-20">
           <div className="max-w-xl">
             <h2 className="text-3xl md:text-4xl leading-tight font-semibold tracking-tight text-[#FBF9F6] text-balance">
-              Estamos en la{' '}
-              <em className="font-editorial-em text-[#BDA893] italic">Carrera 7 con 127</em>
+              Estamos en{' '}
+              <em className="font-editorial-em text-[#BDA893] italic">{CLINIC_CONTACT.sectorShort}</em>
             </h2>
             <p className="mt-4 text-base text-[#FBF9F6]/80">
               Odontología general, ortodoncia invisible, implantes, diseño de sonrisa y periodoncia.
@@ -164,9 +164,9 @@ export function FooterSection({
                 Dónde estamos
               </h2>
               <p className="leading-relaxed text-[#FBF9F6]/85">
-                Avenida Carrera 7 #127‑48
+                {CLINIC_CONTACT.streetAddress}
                 <br />
-                Edificio Centro Empresarial 128, oficina 708
+                {CLINIC_CONTACT.buildingAndOffice}
                 <br />
                 Bogotá, Colombia
               </p>
@@ -179,7 +179,7 @@ export function FooterSection({
                 rel="noopener noreferrer"
                 className="inline-block font-semibold text-[#BDA893] hover:text-[#FBF9F6] tabular-nums"
               >
-                +57 310 555 0194
+                {CLINIC_CONTACT.phoneDisplay}
               </a>
 
               <div className="pt-3">
@@ -246,11 +246,11 @@ export function FooterSection({
                 <span>Escribir por WhatsApp</span>
               </a>
               <a
-                href="tel:+573105550194"
+                href={CLINIC_CONTACT.phoneHref}
                 className="flex items-center gap-3 p-3 rounded-xl bg-[#FBF9F6] border border-[#23272A]/10 hover:border-[#7D6752] transition-colors text-xs font-semibold tabular-nums"
               >
                 <Phone className="w-4 h-4 text-[#7D6752]" aria-hidden="true" />
-                <span>Llamar al +57 310 555 0194</span>
+                <span>Llamar al {CLINIC_CONTACT.phoneDisplay}</span>
               </a>
               <button
                 type="button"
@@ -308,8 +308,8 @@ export function FooterSection({
               </p>
               <p>
                 Puedes solicitar la actualización o eliminación de tus datos en cualquier momento
-                escribiendo al WhatsApp oficial +57 310 555 0194 o presencialmente en la Avenida
-                Carrera 7 #127‑48, oficina 708.
+                escribiendo al WhatsApp de contacto {CLINIC_CONTACT.phoneDisplay} o presencialmente en{' '}
+                {CLINIC_CONTACT.privacyAddress}.
               </p>
             </div>
             <div className="mt-6 flex justify-end">

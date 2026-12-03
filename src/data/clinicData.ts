@@ -46,6 +46,8 @@ export interface ClinicSpace {
   title: string;
   description: string;
   kind: 'reception' | 'lounge' | 'operatory' | 'xray';
+  image: string;
+  imageAlt: string;
 }
 
 export interface ReviewItem {
@@ -76,10 +78,29 @@ export const CLINIC_IMAGES = {
   case2Before: '/src/assets/images/case2_before_smile_1796078261718.jpg',
   case2After: '/src/assets/images/case2_after_smile_1796078262441.jpg',
   clinicPanoramic: '/src/assets/images/clinic_interior_panoramic_1796078263796.jpg',
+  spaceRecepcion: '/src/assets/images/ore_space_recepcion_1796228591661.jpg',
+  spaceEspera: '/src/assets/images/ore_space_espera_1796228592158.jpg',
+  spaceConsultorio: '/src/assets/images/ore_space_consultorio_1796228592987.jpg',
+  spaceRayosX: '/src/assets/images/ore_space_rayosx_1796228593202.jpg',
+} as const;
+
+export const CLINIC_CONTACT = {
+  phoneDisplay: '+57 300 000 0100',
+  phoneHref: 'tel:+573000000100',
+  sectorShort: 'El Parque con 104',
+  sectorHeadline: 'Avenida El Parque con 104.',
+  streetAddress: 'Avenida El Parque #00‑00',
+  shortAddress: 'Av. El Parque #00‑00, Of. 402',
+  buildingAndOffice: 'Edificio Torre Ámbar, oficina 402',
+  buildingBadge: 'Edificio Torre Ámbar · Oficina 402',
+  fullAddress: 'Avenida El Parque #00‑00 — Edificio Torre Ámbar, oficina 402, Bogotá.',
+  locationSummary: 'Avenida El Parque #00‑00, Zona Norte, Bogotá · Parqueadero disponible en el edificio.',
+  privacyAddress: 'Avenida El Parque #00‑00, oficina 402',
+  mapUrl: 'https://maps.google.com/?q=Bogota,+Colombia',
 } as const;
 
 export const WHATSAPP_URL =
-  'https://wa.me/573105550194?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20en%20Cl%C3%ADnica%20OR%C3%89';
+  'https://wa.me/573000000100?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20en%20Cl%C3%ADnica%20OR%C3%89';
 
 export const INVISALIGN_PROFILE_URL = '#contacto';
 
@@ -288,6 +309,8 @@ export const CLINIC_SPACES: ClinicSpace[] = [
     title: 'Recepción',
     description: 'Te recibimos y confirmamos tu cita.',
     kind: 'reception',
+    image: CLINIC_IMAGES.spaceRecepcion,
+    imageAlt: 'Área de recepción de Clínica ORÉ en piedra travertino, madera cálida y luz arquitectónica',
   },
   {
     id: 'espera',
@@ -295,6 +318,8 @@ export const CLINIC_SPACES: ClinicSpace[] = [
     title: 'Sala de espera',
     description: 'Luz natural y un lugar tranquilo.',
     kind: 'lounge',
+    image: CLINIC_IMAGES.spaceEspera,
+    imageAlt: 'Sala de espera tranquila con ventanales amplios y mobiliario en tonos crema y madera',
   },
   {
     id: 'consultorio',
@@ -302,6 +327,8 @@ export const CLINIC_SPACES: ClinicSpace[] = [
     title: 'Consultorio',
     description: 'Tu tratamiento, con vista a la ciudad.',
     kind: 'operatory',
+    image: CLINIC_IMAGES.spaceConsultorio,
+    imageAlt: 'Consultorio odontológico equipado con unidad clínica ergonómica, escáner digital 3D y luz natural',
   },
   {
     id: 'rayos-x',
@@ -309,6 +336,8 @@ export const CLINIC_SPACES: ClinicSpace[] = [
     title: 'Rayos X',
     description: 'Radiografía y tomografía en la misma sede.',
     kind: 'xray',
+    image: CLINIC_IMAGES.spaceRayosX,
+    imageAlt: 'Sala de diagnóstico por imagen con equipo de tomografía 3D CBCT y radiografía panorámica',
   },
 ];
 
